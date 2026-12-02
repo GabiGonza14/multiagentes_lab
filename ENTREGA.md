@@ -7,7 +7,7 @@ Pull Request: https://github.com/GabiGonza14/multiagentes_lab/pull/1
 
 | Entregable | Dónde está |
 |---|---|
-| Proyecto: `tareas.py`, tests, `mcp_requisitos.py`, `multiagentes.py`, `.github/workflows/ci.yml` | Raíz del repositorio, rama `feat/prioridad` |
+| Proyecto: `tareas.py`, tests, `mcp_requisitos.py`, `multiagentes.py`, `.github/workflows/ci.yml` | Raíz del repositorio, rama `main` (integrado con el merge `54f6f55`) |
 | Llamada a `requisito_prioridad` por MCP | `evidencias/00_prueba_mcp.txt` |
 | Trazas de los tres roles | `evidencias/01_plan.md`, `02_propuesta.md`, `03_revision.md` (y las rondas v1/v2) |
 | Verificación humana del Revisor | `evidencias/03_revision_verificacion.md` |
@@ -15,10 +15,11 @@ Pull Request: https://github.com/GabiGonza14/multiagentes_lab/pull/1
 | Pruebas nuevas de prioridad (≥3) | 7 nuevas en `tests/test_tareas.py` |
 | Control de seguridad | `evidencias/05_control_seguridad.md` |
 | PR: Files changed y Checks | **Pendiente: capturas** del PR #1 |
-| Revisión cruzada | `evidencias/07_revision_cruzada.md` (simulada; falta la revisión independiente) |
+| Revisión cruzada | `evidencias/07_revision_cruzada.md` (simulada; no hubo revisión independiente de otra persona antes del merge) |
 | Prueba de fallo corregido | `evidencias/08_prueba_rechazo.md` (CI rojo en `db0beaf` → verde en `cc65644`) |
 | Reto: agente Documentador | `evidencias/09_readme_sugerido.md`, `09_documentador_verificacion.md` |
-| Artefacto `paquete-lab` del job delivery | **Pendiente**: solo se genera tras el merge a `main` |
+| Merge del PR | PR #1 **fusionado** en `main` con el merge commit `54f6f55` (2026-12-02 04:20 UTC) |
+| Artefacto `paquete-lab` del job delivery | `evidencias/paquete-lab/tareas.py`, descargado del [run 46809137402](https://github.com/GabiGonza14/multiagentes_lab/actions/runs/46809137402): `test` ✅ y `delivery` ✅, 436 bytes comprimido. Es idéntico a `tareas.py` en `main` |
 
 ## Preguntas de reflexión
 
@@ -50,4 +51,4 @@ El Planificador recibió el requisito por MCP y propuso pasos y criterios, aunqu
 
 MCP aportó una única fuente de requisitos, de solo lectura y sin acceso a red. CI ejecutó las pruebas en cada push del PR. Bloqueó un cambio que eliminaba la validación y confirmó la restauración, sin desplegar nada.
 
-Yo apliqué manualmente el código, escribí las pruebas, revisé la seguridad, atendí la revisión cruzada simulada y decidí qué salidas del modelo aceptar. La conclusión es que los agentes aceleran el borrador, pero no sustituyen las pruebas, la revisión ni la aprobación humana. El merge queda bajo mi criterio.
+Yo apliqué manualmente el código, escribí las pruebas, revisé la seguridad, atendí la revisión cruzada simulada y decidí qué salidas del modelo aceptar. También aprobé el merge, tras el cual el job `delivery` empaquetó el artefacto sin desplegarlo. La conclusión es que los agentes aceleran el borrador, pero no sustituyen las pruebas, la revisión ni la aprobación humana.
