@@ -1,0 +1,23 @@
+test_agregar (test_tareas.TestTareas.test_agregar) ... ok
+test_filtrar_no_modifica_original (test_tareas.TestTareas.test_filtrar_no_modifica_original) ... ok
+test_filtrar_por_prioridad (test_tareas.TestTareas.test_filtrar_por_prioridad) ... ok
+test_filtrar_prioridad_invalida (test_tareas.TestTareas.test_filtrar_prioridad_invalida) ... ok
+test_prioridad_invalida (test_tareas.TestTareas.test_prioridad_invalida) ... FAIL
+test_prioridad_por_defecto (test_tareas.TestTareas.test_prioridad_por_defecto) ... ok
+test_prioridades_validas (test_tareas.TestTareas.test_prioridades_validas) ... ok
+test_regresion_api_antigua (test_tareas.TestTareas.test_regresion_api_antigua) ... ok
+test_titulo_vacio (test_tareas.TestTareas.test_titulo_vacio) ... ok
+
+======================================================================
+FAIL: test_prioridad_invalida (test_tareas.TestTareas.test_prioridad_invalida)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_tareas.py", line 25, in test_prioridad_invalida
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+FAILED (failures=1)

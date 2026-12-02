@@ -87,6 +87,25 @@ async def revisar():
     print("Exit code pruebas:", pruebas.returncode)
     print("Revise evidencias/03_revision.md")
 
+async def documentar():
+    # Cuarto agente: solo sugiere un README; no escribe en el proyecto.
+    plan = (EVID / "01_plan.md").read_text(encoding="utf-8")
+    codigo = Path("tareas.py").read_text(encoding="utf-8")
+    sugerencia = consultar(
+        "documentador",
+        "Eres documentador. Redacta un README.md en español para el "
+        "código aprobado. Si el plan y el código discrepan, describe "
+        "solo lo que hace el código. No inventes funciones, comandos "
+        "ni dependencias.",
+        "PLAN:\n" + plan + "\nCÓDIGO APROBADO:\n" + codigo,
+    )
+    (EVID / "09_readme_sugerido.md").write_text(
+        sugerencia, encoding="utf-8"
+    )
+    print("Revise evidencias/09_readme_sugerido.md (no se escribió README).")
+
+MODOS = {"proponer": proponer, "revisar": revisar, "documentar": documentar}
+
 if __name__ == "__main__":
-    modo = input("Modo (proponer/revisar): ").strip()
-    asyncio.run(revisar() if modo == "revisar" else proponer())
+    modo = input("Modo (proponer/revisar/documentar): ").strip()
+    asyncio.run(MODOS.get(modo, proponer)())
