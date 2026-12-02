@@ -1,3 +1,4 @@
+import copy
 import unittest
 from tareas import agregar, pendientes, filtrar_por_prioridad
 
@@ -32,6 +33,22 @@ class TestTareas(unittest.TestCase):
         b = agregar(tareas, "Entregar", "alta")
         self.assertEqual(filtrar_por_prioridad(tareas, "alta"), [a, b])
         self.assertEqual(filtrar_por_prioridad(tareas, "baja"), [])
+
+    def test_filtrar_no_modifica_original(self):
+        tareas = []
+        agregar(tareas, "Estudiar", "alta")
+        agregar(tareas, "Leer")
+        agregar(tareas, "Dormir", "baja")
+        copia = copy.deepcopy(tareas)
+        ids_objetos = [id(t) for t in tareas]
+
+        filtradas = filtrar_por_prioridad(tareas, "alta")
+
+        self.assertEqual(tareas, copia)                  # contenido intacto
+        self.assertEqual([id(t) for t in tareas], ids_objetos)  # mismo orden y objetos
+        self.assertIsNot(filtradas, tareas)              # devuelve otra lista
+        filtradas.clear()
+        self.assertEqual(tareas, copia)                  # vaciar el resultado no afecta
 
     def test_filtrar_prioridad_invalida(self):
         with self.assertRaises(ValueError):
