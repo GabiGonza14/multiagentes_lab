@@ -10,7 +10,7 @@ def agregar(tareas, titulo, prioridad="media"):
     titulo = titulo.strip()
     if not titulo:
         raise ValueError("Título obligatorio")
-    _validar_prioridad(prioridad)
+    # _validar_prioridad(prioridad)  # TEMPORAL paso 31: validación eliminada
     tarea = {"id": len(tareas) + 1, "titulo": titulo, "prioridad": prioridad}
     tareas.append(tarea)
     return tarea
